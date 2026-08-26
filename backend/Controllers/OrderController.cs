@@ -1,6 +1,7 @@
 using backend.Contexts;
-using backend.Models;
+using backend.Models.Order;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace backend.Controllers;
 
@@ -16,15 +17,87 @@ public class OrderController : ControllerBase
         _logger = logger;
     }
 
-    [HttpGet("order/{id}")]
-    public ActionResult<Order> GetOrderById(int id)
+    [HttpGet("order")]
+    public ActionResult GetOrders()
     {
-        var order = _dbContext.Orders.FirstOrDefault(o => o.Id == id);
+        var orders = _dbContext.Orders
+            .Include(o => o.SenderCity)
+            .Include(o => o.RecipientCity)
+            .ToList();
+        
+        return Ok(orders);
+    }
+    
+    [HttpGet("order/{id}")]
+    public ActionResult GetOrderById(int id)
+    {
+        var order = _dbContext.Orders
+            .Include(o => o.SenderCity)
+            .Include(o => o.RecipientCity)
+            .FirstOrDefault(o => o.Id == id);
 
         if (order == null)
         {
             return NotFound();
         }
+
+        return Ok(order);
+    }
+    
+    [HttpPost("order")]
+    public async Task<ActionResult> AddOrder(OrderAddModel model)
+    {
+        var orderToAdd = new Order
+        {
+            SenderCityId = model.SenderCityId,
+            SenderAddress = model.SenderAddress,
+            RecipientCityId = model.RecipientCityId,
+            RecipientAddress = model.RecipientAddress,
+            LoadWeight = model.LoadWeight,
+            LoadPickupDate = model.LoadPickupDate,
+        };
+        
+        _dbContext.Orders.Add(orderToAdd);
+        await _dbContext.SaveChangesAsync();
+        
+        return Ok(orderToAdd);
+    }
+
+    [HttpPut("order")]
+    public async Task<ActionResult> UpdateOrder(OrderUpdateModel model)
+    {
+        var order = _dbContext.Orders.FirstOrDefault(o => o.Id == model.Id);
+
+        if (order == null)
+        {
+            return NotFound();
+        }
+
+        order.SenderCityId = model.SenderCityId ?? order.SenderCityId;
+        order.SenderAddress = model.SenderAddress ?? order.SenderAddress;
+        order.RecipientCityId = model.RecipientCityId ?? order.RecipientCityId;
+        order.RecipientAddress = model.RecipientAddress ?? order.RecipientAddress;
+        order.LoadWeight = model.LoadWeight ?? order.LoadWeight;
+        order.LoadPickupDate = model.LoadPickupDate ?? order.LoadPickupDate;
+
+        _dbContext.Orders.Update(order);
+        await _dbContext.SaveChangesAsync();
+
+        return Ok(order);
+    }
+    
+    [HttpDelete("order")]
+    public async Task<ActionResult> UpdateOrder(OrderDeleteModel model)
+    {
+        var order = _dbContext.Orders.FirstOrDefault(o => o.Id == model.Id);
+
+        if (order == null)
+        {
+            return NotFound();
+        }
+
+        _dbContext.Orders.Remove(order);
+        await _dbContext.SaveChangesAsync();
 
         return Ok(order);
     }

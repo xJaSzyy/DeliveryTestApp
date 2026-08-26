@@ -1,6 +1,9 @@
-namespace backend.Models;
+namespace backend.Models.Order;
 
-public class Order
+/// <summary>
+/// Модель редактирования заказа
+/// </summary>
+public class OrderUpdateModel
 {
     /// <summary>
     /// Идентификатор
@@ -10,30 +13,30 @@ public class Order
     /// <summary>
     /// Город отправителя
     /// </summary>
-    public City SenderCity { get; set; } = null!;
+    public int? SenderCityId { get; set; }
     
     /// <summary>
     /// Адрес отправителя
     /// </summary>
-    public string SenderAddress { get; set; } = null!;
+    public string? SenderAddress { get; set; } = null!;
     
     /// <summary>
     /// Город получателя
     /// </summary>
-    public City RecipientCity { get; set; } = null!;
+    public int? RecipientCityId { get; set; }
     
     /// <summary>
     /// Адрес получателя
     /// </summary>
-    public string RecipientAddress { get; set; } = null!;
+    public string? RecipientAddress { get; set; } = null!;
     
     /// <summary>
     /// Вес груза
     /// </summary>
-    public float LoadWeight { get; set; }
+    public float? LoadWeight { get; set; }
     
     /// <summary>
     /// Дата забора груза 
     /// </summary>
-    public DateTimeOffset LoadPickupDate { get; set; }
+    public DateTimeOffset? LoadPickupDate { get; set; }
 }
