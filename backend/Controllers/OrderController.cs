@@ -60,6 +60,14 @@ public class OrderController : ControllerBase
         _dbContext.Orders.Add(orderToAdd);
         await _dbContext.SaveChangesAsync();
         
+        await _dbContext.Entry(orderToAdd)
+            .Reference(o => o.SenderCity)
+            .LoadAsync();
+
+        await _dbContext.Entry(orderToAdd)
+            .Reference(o => o.RecipientCity)
+            .LoadAsync();
+
         return Ok(orderToAdd);
     }
 
