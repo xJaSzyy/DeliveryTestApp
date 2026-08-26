@@ -5,11 +5,8 @@ import OrderList from './components/OrderList';
 import OrderForm from './components/OrderForm';
 import OrderDetails from './components/OrderDetails';
 
-import {
-    getOrders,
-    getOrderById,
-    getCities,
-} from './services/orderService';
+import { getOrders, getOrderById } from './services/orderService';
+import { getCities } from './services/cityService';
 
 function App() {
     const [page, setPage] = useState('list');

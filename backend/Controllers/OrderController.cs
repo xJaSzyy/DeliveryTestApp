@@ -28,7 +28,7 @@ public class OrderController : ControllerBase
         return Ok(orders);
     }
     
-    [HttpGet("order/{id}")]
+    [HttpGet("order/{id:int}")]
     public ActionResult GetOrderById(int id)
     {
         var order = _dbContext.Orders
@@ -38,6 +38,7 @@ public class OrderController : ControllerBase
 
         if (order == null)
         {
+            _logger.LogInformation($"Заказ с id {id} не найден");
             return NotFound();
         }
 
@@ -84,6 +85,7 @@ public class OrderController : ControllerBase
 
         if (order == null)
         {
+            _logger.LogInformation($"Заказ с id {model.Id} не найден");
             return NotFound();
         }
 
@@ -107,6 +109,7 @@ public class OrderController : ControllerBase
 
         if (order == null)
         {
+            _logger.LogInformation($"Заказ с id {model.Id} не найден");
             return NotFound();
         }
 
