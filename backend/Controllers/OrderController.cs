@@ -87,7 +87,7 @@ public class OrderController : ControllerBase
     }
     
     [HttpDelete("order")]
-    public async Task<ActionResult> UpdateOrder(OrderDeleteModel model)
+    public async Task<ActionResult> DeleteOrder(OrderDeleteModel model)
     {
         var order = _dbContext.Orders.FirstOrDefault(o => o.Id == model.Id);
 

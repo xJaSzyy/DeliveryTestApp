@@ -1,9 +1,9 @@
-namespace backend.Models;
+namespace backend.Models.City;
 
 /// <summary>
-/// Город
+/// Модель редактирования города
 /// </summary>
-public class City
+public class CityUpdateModel
 {
     /// <summary>
     /// Идентификатор
@@ -13,5 +13,5 @@ public class City
     /// <summary>
     /// Название
     /// </summary>
-    public string Name { get; set; } = null!;
+    public string? Name { get; set; }
 }

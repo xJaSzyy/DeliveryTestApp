@@ -1,4 +1,4 @@
-using backend.Models;
+using backend.Models.City;
 using backend.Models.Order;
 using Microsoft.EntityFrameworkCore;
 

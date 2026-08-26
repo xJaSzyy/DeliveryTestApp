@@ -18,7 +18,7 @@ public class Order
     /// <summary>
     /// Город отправителя
     /// </summary>
-    public City SenderCity { get; set; } = null!;
+    public City.City SenderCity { get; set; } = null!;
     
     /// <summary>
     /// Адрес отправителя
@@ -33,7 +33,7 @@ public class Order
     /// <summary>
     /// Город получателя
     /// </summary>
-    public City RecipientCity { get; set; } = null!;
+    public City.City RecipientCity { get; set; } = null!;
     
     /// <summary>
     /// Адрес получателя
