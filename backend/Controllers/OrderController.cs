@@ -47,8 +47,14 @@ public class OrderController : ControllerBase
     [HttpPost("order")]
     public async Task<ActionResult> AddOrder(OrderAddModel model)
     {
+        if (model.LoadPickupDate < DateTimeOffset.Now)
+        {
+            return BadRequest("Дата забора груза не может быть в прошлом");
+        }
+        
         var orderToAdd = new Order
         {
+            Number = $"{Guid.NewGuid():N}"[..6],
             SenderCityId = model.SenderCityId,
             SenderAddress = model.SenderAddress,
             RecipientCityId = model.RecipientCityId,

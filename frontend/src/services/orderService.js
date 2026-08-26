@@ -40,7 +40,11 @@ export async function createOrder(order) {
     });
 
     if (!response.ok) {
-        throw new Error('Не удалось создать заказ');
+        const message = await response.text();
+
+        throw new Error(
+            message || 'Не удалось создать заказ'
+        );
     }
 
     return response.json();

@@ -9,6 +9,11 @@ public class Order
     /// Идентификатор
     /// </summary>
     public int Id { get; set; }
+
+    /// <summary>
+    /// Номер
+    /// </summary>
+    public string Number { get; set; } = null!;
     
     /// <summary>
     /// Идентификатор города отправителя

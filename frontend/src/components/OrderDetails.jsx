@@ -11,7 +11,7 @@ function OrderDetails({ order, onBack }) {
             <div className="details-header">
                 <div>
                     <p className="label">ЗАКАЗ</p>
-                    <h1>#{order.id}</h1>
+                    <h1>#{order.number}</h1>
                 </div>
             </div>
 

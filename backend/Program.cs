@@ -1,5 +1,6 @@
 using backend;
 using backend.Contexts;
+using backend.Models.City;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +28,19 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
     db.Database.EnsureCreated();
+
+    if (!db.Cities.Any())
+    {
+        db.Cities.AddRange(
+            new City { Name = "Москва" },
+            new City { Name = "Санкт-Петербург" },
+            new City { Name = "Казань" },
+            new City { Name = "Екатеринбург" },
+            new City { Name = "Новосибирск" }
+        );
+
+        db.SaveChanges();
+    }
 }
 
 if (app.Environment.IsDevelopment())

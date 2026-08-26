@@ -35,7 +35,7 @@ function OrderList({ orders, onSelect, onCreate }) {
                         >
                             <div className="order-card-header">
                                 <span className="order-number">
-                                    Заказ #{order.id}
+                                    Заказ #{order.number}
                                 </span>
 
                                 <span className="order-arrow">
